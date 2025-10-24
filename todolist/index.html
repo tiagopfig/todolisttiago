@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ToDo - protótipo</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- PÁGINAS (toggleadas via JS) -->
+  <main id="app">
+
+    <!-- LOGIN -->
+    <section id="page-login" class="page">
+      <header class="top-hero">
+        <h1>TO DO LIST</h1>
+      </header>
+      <div class="card login-card">
+        <div class="big-check">✓</div>
+        <h2>LOGIN</h2>
+
+        <label>Nome do Usuário</label>
+        <input id="login-username" type="text" placeholder="usuario123" />
+
+        <label>Senha</label>
+        <input id="login-password" type="password" placeholder="senha" />
+
+        <button id="btn-login" class="btn primary">Entrar</button>
+        <button id="btn-go-register" class="btn outline">Cadastrar</button>
+      </div>
+    </section>
+
+    <!-- CADASTRO -->
+    <section id="page-register" class="page hidden">
+      <header class="top-hero rose">
+        <h1>CADASTRO</h1>
+      </header>
+      <div class="card register-card">
+        <label>Email</label>
+        <input id="reg-email" type="email" placeholder="seu@email.com" />
+
+        <label>Nome de Usuário</label>
+        <input id="reg-username" type="text" placeholder="usuario123" />
+
+        <label>Senha</label>
+        <input id="reg-password" type="password" />
+
+        <label>Repetir Senha</label>
+        <input id="reg-password2" type="password" />
+
+        <div class="row">
+          <button id="btn-register" class="btn primary">Cadastrar</button>
+          <button id="btn-register-cancel" class="btn outline">Voltar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOME (lista de tarefas) -->
+    <section id="page-home" class="page hidden">
+      <header class="home-header">
+        <div class="title-area">
+          <h1>TAREFAS</h1>
+          <small id="home-username">Usuário</small>
+        </div>
+        <div class="profile-area">
+          <img id="profile-img" src="" alt="perfil" />
+        </div>
+      </header>
+
+      <div class="filters">
+        <div class="filter-left">
+          <button id="btn-filter-status" class="btn small">A FAZER</button>
+        </div>
+        <div class="filter-right">
+          <button id="filter-prio-all" class="chip active">Todas</button>
+          <button id="filter-prio-high" class="chip">Alta</button>
+          <button id="filter-prio-med" class="chip">Média</button>
+          <button id="filter-prio-low" class="chip">Baixa</button>
+        </div>
+      </div>
+
+      <div class="task-list" id="task-list">
+        <!-- tarefas renderizadas aqui -->
+      </div>
+
+      <div class="home-actions">
+        <button id="btn-create" class="btn primary large">Criar / Editar Tarefa</button>
+      </div>
+    </section>
+
+    <!-- DETALHES TAREFA -->
+    <section id="page-detail" class="page hidden">
+      <header class="detail-header">
+        <button id="detail-back" class="btn outline small">Voltar</button>
+        <h2>Detalhes da Tarefa</h2>
+      </header>
+
+      <div class="card detail-card">
+        <div class="profile-mini">
+          <div class="avatar">👤</div>
+          <div>
+            <h3 id="detail-owner">Nome</h3>
+            <p id="detail-bio">biografia rápida</p>
+          </div>
+        </div>
+
+        <hr />
+
+        <div class="detail-fields">
+          <div><strong>Tarefa:</strong> <span id="detail-title"></span></div>
+          <div><strong>Descrição:</strong> <p id="detail-desc"></p></div>
+          <div><strong>Prioridade:</strong> <span id="detail-prio"></span></div>
+          <div><strong>Concluída:</strong> <input id="detail-done" type="checkbox" /></div>
+        </div>
+
+        <div class="row">
+          <button id="btn-edit-from-detail" class="btn primary">Editar</button>
+          <button id="btn-delete" class="btn danger">Excluir</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CRIA/EDIT TAREFA -->
+    <section id="page-edit" class="page hidden">
+      <header class="top-hero mint">
+        <h1>CRIAR/EDITAR TAREFA</h1>
+      </header>
+
+      <div class="card edit-card">
+        <label>Título</label>
+        <input id="task-title" type="text" />
+
+        <label>Descrição</label>
+        <textarea id="task-desc" rows="4"></textarea>
+
+        <label>Data e Hora</label>
+        <input id="task-datetime" type="datetime-local" />
+
+        <label>Prioridade</label>
+        <div class="row priorities">
+          <button class="prio-btn" data-prio="alta">ALTA</button>
+          <button class="prio-btn" data-prio="media">MÉDIA</button>
+          <button class="prio-btn" data-prio="baixa">BAIXA</button>
+        </div>
+
+        <div class="row">
+          <button id="btn-save-task" class="btn primary">Salvar</button>
+          <button id="btn-cancel-task" class="btn outline">Cancelar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROGRESSO -->
+    <section id="page-progress" class="page hidden">
+      <header class="top-hero gray">
+        <h1>PROGRESSO</h1>
+      </header>
+
+      <div class="card progress-card">
+        <h3>Progresso das Tarefas</h3>
+        <div class="progress-bar">
+          <div id="progress-fill"></div>
+        </div>
+        <p id="progress-text"></p>
+
+        <h4>Tarefas Feitas</h4>
+        <ul id="done-list" class="simple-list"></ul>
+
+        <h4>Tarefas a Fazer</h4>
+        <ul id="todo-list" class="simple-list"></ul>
+
+        <div class="row">
+          <button id="progress-back" class="btn outline">Voltar</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
